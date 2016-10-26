@@ -189,7 +189,12 @@ identifier  &#X2223;
 <TD ALIGN=left NOWRAP> 
 [ <B>map</B> ] <B>[</B> <I>forest_ast</I> <B> | </B> <I>g_or_ps</I> <B>]</B>   &#X2223;
 <B>directory</B>  <B>{</B> <I>direntries</I> <B>}</B> &#X2223;
-<I>forest_ast</I> <B>where</B>   <I>ocamlexp</I>   &#X2223;
+<I>forest_ast</I> <B>where</B>   <I>ocamlexp</I>
+</TD></TR>
+
+<TR><TD ALIGN=right NOWRAP></TD><TD ALIGN=center NOWRAP> &#X2223;</TD>
+<TD ALIGN=left NOWRAP> 
+<B> pads </B> identifier  &#X2223;
 &lt; <I>forest_ast</I> &gt; 
 </TD></TR>
 
