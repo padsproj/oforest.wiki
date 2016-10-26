@@ -57,6 +57,12 @@ To compile, desugar, or run example [x], execute the following commands in the `
 
 > `./[x].native`
 
+E.g. if [x] is [simple], it would be:
+
+> `make simple`
+> `./desugar.sh simple/simple.ml`
+> `./simple.native`
+
 Following are descriptions of several iForest examples.
 
 #### 1. Simple
