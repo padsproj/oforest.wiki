@@ -1,30 +1,43 @@
 ##### Table of Contents  
 [Installation](#install)  
-[Useful Scripts](#scripts)  
 [Examples](#examples)  
 [iForest Grammar](#grammar)  
 
 ## Building and Installation
 <a name="install"/>
 
-From the iForest root directory (~/iforest on the VM) and execute:
+Incremental Forest (iForest) requires OCaml 4.03.0 or greater, [OCaml Pads][opads],
+and a few OPAM packages.
 
-> `make && make reinstall`
+You can get all the prerequisites by following these steps:
+
+1. [Install OPAM][opamInstall]
+2. Run the following commands in your shell:
+
+   > opam update
+
+   > opam switch 4.03.0
+
+   > eval $(opam config env)
+
+   > opam install ocamlfind oasis utop menhir core
+
+3. [Install OCaml Pads][opadsInstall]
+4. In the root of this repository, run:
+
+   To build:
+
+   > make && make install
+
+   To rebuild:
+
+   > make && make reinstall
+
+   If you get errors, try
+
+   > ocamlfind remove forest
 
 Our build scripts are generated using [Oasis](http://oasis.forge.ocamlcore.org) and use [OPAM](https://opam.ocaml.org) to manage OCaml packages.
-
-## Helper Scripts
-<a name="scripts"/>
-
-Our iForest implementation uses Camlp4 to embed the language into OCaml. To make it easier to construct the command-line invocations needed to desugar and compile iForest sources, we provide some shell scripts.
-
-To desugar the iForest source `file.ml` into OCaml, execute:
-
-> `desugar.sh [file.ml]`
-
-To compile the iForest source `file.ml`, execute:
-
-> `compileEx.sh [file.ml]`
 
 ## Examples
 <a name="examples"/>
