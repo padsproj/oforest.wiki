@@ -105,24 +105,24 @@ The definition of the universal description in iForest is as follows:
 |}]
 ```
 
-This introduces a basic skin that belows loading below each directory (see our paper for details on syntax). The main `universal` description is recursive and has cases for ASCII files (`asc`), binary files (`bin), symbolic links (`sym), and sub-directories (`dir`). We use comprehensions with a generator (`f <- matches GL "*"`) and predicates (`$get_kind f_att = AsciiK$`) to filter the contents of the current directory. Here the variable `f_att` is bound to the file system attributes for the file `f` matched by the comprehension. These attributes are part of the standard iForest metadata.
+This introduces a basic skin that delays loading below each directory (see our [paper][iForest] for details on syntax). The main `universal` description is recursive and has cases for ASCII files (`asc`), binary files (`bin`), symbolic links (`sym`), and sub-directories (`dir`). We use comprehensions with a generator (`f <- matches GL "*"`) and predicates (`$get_kind f_att = AsciiK$`) to filter the contents of the current directory. Here the variable `f_att` is bound to the file system attributes for the file `f` matched by the comprehension. These attributes are part of the standard iForest metadata.
 
-As with the simple example, there are many simple exercises by modifying this description or the OCaml application that uses it. We have included some code for adding (and subsequently removing, to go back to the initial state) a line each ASCII file. This code also provides another look at iForests storing functionality. 
+As with the simple example, there are many simple exercises that can be done by modifying this description or the OCaml application that uses it. We have included some code for adding (and subsequently removing, to go back to the initial state) a line to each ASCII file. This code also provides another look at iForest's storing functionality. 
 
 #### 3. PaperEx
 
-This is running-example described in Section 2 of the paper. It loads a directory containing an `index` file and a `data` directory that contains exactly the files specified in the index. 
+This is the running-example described in Section 2 of the [paper][iForest]. It loads a directory containing an `index` file and a `data` directory that contains exactly the files specified in the index. 
 
 ```
-<:forest< 
+[%%forest {|
   d = directory { 
         index is "index.txt" :: file ;
         data is [ f :: <file> | f <- $lines index_rep$ ] 
       }
->>
+|}]
 ```
 
-As in the paper, we include both incremental and non-incremental versions. If you desugar the iForest version (`make paperExD`), you should see the generated code from the paper, as well as other generated code.
+As in the paper, we include both incremental and non-incremental versions. If you desugar the iForest version (`./desugar.sh paperEx/paperEx.ml`), you should see the generated code from the paper, as well as other generated code.
 
 #### 4. Accounts
 
