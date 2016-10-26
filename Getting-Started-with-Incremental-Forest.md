@@ -6,7 +6,7 @@
 ## Building and Installation
 <a name="install"/>
 
-Incremental Forest (iForest) requires OCaml 4.03.0 or greater, [OCaml Pads][opads],
+[Incremental Forest][iForest] (iForest) requires OCaml 4.03.0 or greater, [OCaml Pads][opads],
 and a few OPAM packages.
 
 You can get all the prerequisites by following these steps:
@@ -234,3 +234,12 @@ identifier <B>is</B> <I>forest_ast</I>
 
 where str_lit is a string literal and OCAML_CODE is an OCaml expression.
 In <I>path_type</I>, the OCaml expression must be of type `string` whereas in <I>g_or_p</I> or the predicate case of <I>forest_ast</I>, it must be of type `boolean`.
+
+
+[opads]: https://github.com/padsproj/opads "OCaml Pads Repository"
+[opadsInstall]: https://github.com/padsproj/opads#install "Installing OCaml Pads"
+[iForest]:
+http://www.cs.cornell.edu/~dilorenzo/docs/incremental-forest.pdf
+"Incremental Forest Paper"
+[opamInstall]: https://opam.ocaml.org/doc/Install.html
+"How to install OPAM"
