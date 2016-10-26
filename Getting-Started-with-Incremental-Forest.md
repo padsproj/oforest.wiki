@@ -47,15 +47,15 @@ We have developed a number of examples that illustrate the main features of the 
 To compile, desugar, or run example [x], execute the following commands in the `examples` directory:
 - Compile: 
 
-> `make [x]C`
+> `make [x]`
 
 - Desugar: 
 
-> `make [x]D`
+> `./desugar.sh [x]/[x].ml`
 
 - Run:
 
-> `make [x]R`
+> `./[x].native`
 
 Following are descriptions of several iForest examples.
 
@@ -64,14 +64,14 @@ Following are descriptions of several iForest examples.
 This example attempts to load the contents of the files `bar` and `ack`. Sample data for these files is provided in the `examples/simple/exDir directory`. The `bar` file is optional but the `ack` file must be present. Loading of the `ack` file is delayed. The OCaml application code forces loading of `ack` (using `foo_cur`) and prints its contents.
 
 ```
-<:forest< 
+[%%forest {| 
 
   ofile = file option
 
   d = directory { foo is "ack" :: <file> ;
                   baz is "bar" :: ofile
                 }
->>
+|}]
 ```
 
 A good exercise is to modify the example to make it progressively more complicated. For example, try modifying `ack` by passing in the md from the `load foo_cur` operation and a different string to the function `manifest foo_cur` (which takes a `rep` and `md` pair) to obtain a `manifest` then store it using the `store` function.
@@ -81,7 +81,7 @@ A good exercise is to modify the example to make it progressively more complicat
 The universal iForest description matches any filestore. Using iForest skins, we can write a simple application that loads the file system up to a certain depth:
 
 To run this application, execute:
-> `./universal.out directory [mode] [depth]`
+> `./universal.native directory [mode] [depth]`
 
 This command will load all files, symbolic links, and sub-directories in `directory` to a depth of `depth`, printing the contents of all ASCII files and directories it encounters. The `mode` argument is a string that is either `"classic"` or `"inc"` and determines whether to perform the load incrementally or all at once. Note that on many directories, the non-incremental version will either take forever or crash after running out of memory. 
 
@@ -90,11 +90,11 @@ Try running it on `examples/universal/tstdir`. To see how iForest handles errors
 The definition of the universal description in iForest is as follows:
 
 ```
-<:skin<
-  uniSkin = dir([ <> ])
->>
+[%%skin {|
+  uniSkin = dir([<>])
+}|]
 
-<:forest< 
+[%%forest {|
   universal = directory { asc is [ f :: file | f <- matches GL "*", $get_kind f_att = AsciiK$];
                           bin is [ b :: file | b <- matches GL "*", $get_kind b_att = BinaryK$];
                           sym is [ l :: link | l <- matches GL "*", $get_kind l_att = SymK$];
@@ -102,7 +102,7 @@ The definition of the universal description in iForest is as follows:
                         }
 
   universal_inc = universal @ uniSkin
->>
+|}]
 ```
 
 This introduces a basic skin that belows loading below each directory (see our paper for details on syntax). The main `universal` description is recursive and has cases for ASCII files (`asc`), binary files (`bin), symbolic links (`sym), and sub-directories (`dir`). We use comprehensions with a generator (`f <- matches GL "*"`) and predicates (`$get_kind f_att = AsciiK$`) to filter the contents of the current directory. Here the variable `f_att` is bound to the file system attributes for the file `f` matched by the comprehension. These attributes are part of the standard iForest metadata.
