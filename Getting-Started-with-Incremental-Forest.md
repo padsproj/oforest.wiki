@@ -153,7 +153,7 @@ This example models a simple bank account. A bank is a directory containing data
 |}]
 ```
 
-The OCaml application provides functions for checking the balance of a client (`inc_balance`), withdrawing money from an account (`withdraw_from_accounts`), and withdrawing money from a client (`inc_withdraw`). The latter first attempts to withdraw funds from checking accounts and then savings accounts. 
+The OCaml application provides functions for checking the balance of a client (`balance`), withdrawing money from an account type (`withdraw_from_accounts`), that is checking or savings, withdrawing money from a client (`withdraw`), and transferring money between two clients (`transfer`). The latter uses `withdraw` twice in the expected way. `withdraw` first attempts to withdraw funds from checking accounts and then savings accounts until the desired amount has been withdrawn. The compiled binary takes three arguments: The client to transfer money from, the client to transfer money to, and the amount to transfer. 
 
 ### SWAT
 
