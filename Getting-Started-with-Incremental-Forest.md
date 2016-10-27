@@ -134,27 +134,23 @@ As in the paper, we include both incremental and non-incremental versions. If yo
 
 #### 4. Accounts
 
-This example models a simple bank account. A bank is a directory containing data for each of its clients. A client is a directory containing `checking` and `savings` accounts. Each account is a directory containing any number of account files whose name matches "*.acc". Each account is a file containing a single integer. This example is notable because it is the first that uses PADS, albeit, simplistically to load a single integer. 
+This example models a simple bank account. A bank is a directory containing data for each of its clients. A client is a directory containing `checking` and `savings` accounts. Each account is a directory containing any number of account files whose name matches "*.acc". Each account is a file containing a single integer. This example is notable because it is the first one that uses PADS, albeit, simplistically to load a single integer. 
 
 ```
-<:pads<
-acc = Int
->>
+[%%pads {|
+  ptype acc = Pint
+|}]
 
-<:forest<
-account = Pads acc
+[%%forest {|
+  accounts = map [ acc :: pads acc | acc <- matches GL "*.acc" ]
 
-accounts = Map [ acc :: account | acc <- matches GL "*.acc" ]
+  client = directory {
+    checking is "checking" :: accounts;
+    savings is "savings" :: accounts
+  }
 
-client = directory {
-  checking is "checking" :: accounts;
-  savings is "savings" :: accounts
-}
-
-bank = directory {
-  clients is Map [ clis :: <client> | clis <- matches GL "*" ]
-}
->>
+  bank = map [ clis :: <client> | clis <- matches GL "*" ]
+|}]
 ```
 
 The OCaml application provides functions for checking the balance of a client (`inc_balance`), withdrawing money from an account (`withdraw_from_accounts`), and withdrawing money from a client (`inc_withdraw`). The latter first attempts to withdraw funds from checking accounts and then savings accounts. 
